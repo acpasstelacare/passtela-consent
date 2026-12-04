@@ -457,11 +457,11 @@
       return;
     }
 
-    fetch(SCRIPT_URL + "?id=" + token)
+    fetch(SCRIPT_URL + "?id=" + encodeURIComponent(token))
       .then(res => res.json())
       .then(data => {
-       if (data.error) {
-          document.getElementById('loadingDiv').innerHTML = '<div class="error">' + data.error + '</div>';
+        if (data.error || data.status === "error") {
+          document.getElementById('loadingDiv').innerHTML = '<div class="error">' + (data.message || data.error) + '</div>';
           return;
         }
 
